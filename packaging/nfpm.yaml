@@ -1,0 +1,32 @@
+# .deb and .rpm package definition, used by packaging/build.sh.
+name: file2pod
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+section: admin
+priority: optional
+maintainer: Soft2 Labs <dev@soft2.ai>
+vendor: Soft2 Labs
+homepage: https://github.com/Soft2-Labs/file2pod
+license: Apache-2.0
+description: |
+  Copy files between your terminal and Kubernetes pods, or pod to pod.
+  Two panels like Midnight Commander: browse, copy, move, view and edit
+  files in containers, even those without tar or a shell.
+  Includes its own Node.js runtime.
+
+contents:
+  - src: build/file2pod.mjs
+    dst: /usr/lib/file2pod/file2pod.mjs
+  - src: build/node/node # this architecture's Node.js, staged by build.sh
+    dst: /usr/lib/file2pod/node
+    file_info: { mode: 0755 }
+  - src: packaging/file2pod.sh
+    dst: /usr/bin/file2pod
+    file_info: { mode: 0755 }
+  - src: LICENSE
+    dst: /usr/share/licenses/file2pod/LICENSE
+
+rpm:
+  signature:
+    key_file: ${RPM_SIGNING_KEY}

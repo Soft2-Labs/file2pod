@@ -1,0 +1,10 @@
+#!/bin/sh
+# Keeps the file2pod helper container running while file2pod is connected, then exits so the pod is left
+# clean: file2pod touches /tmp/file2pod-alive every 30 seconds and creates /tmp/file2pod-stop when it quits.
+# If file2pod goes away without saying so, the container exits after FILE2POD_IDLE_TIMEOUT seconds.
+timeout=${FILE2POD_IDLE_TIMEOUT:-120}
+touch /tmp/file2pod-alive
+while [ ! -e /tmp/file2pod-stop ]; do
+  [ $(($(date +%s) - $(stat -c %Y /tmp/file2pod-alive))) -gt "$timeout" ] && exit 0
+  sleep 2
+done

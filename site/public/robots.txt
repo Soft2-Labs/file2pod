@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://file2pod.soft2.ai/sitemap.xml

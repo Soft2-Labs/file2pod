@@ -1,0 +1,81 @@
+# Pods to try file2pod on:
+#   kubectl apply -f examples/pods.yaml
+#   file2pod -n file2pod-demo shell         busybox: tar and a shell in the container itself
+#   file2pod -n file2pod-demo gnu           Debian: GNU tar
+#   file2pod -n file2pod-demo two -c sidecar   a pod with two containers
+#   file2pod -n file2pod-demo bare          no shell, no tar, a non-root user: file2pod adds its helper
+#   file2pod -n file2pod-demo bare-image-user   the same, with the user set only in the image
+#   file2pod -n file2pod-demo shell gnu     pod to pod
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: file2pod-demo
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: shell
+  namespace: file2pod-demo
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: [sh, -c, 'mkdir -p /data/logs && echo hello > /data/hello.txt && seq 1 100000 > /data/logs/big.log && sleep infinity']
+      workingDir: /data
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gnu
+  namespace: file2pod-demo
+spec:
+  containers:
+    - name: app
+      image: debian:12-slim
+      command: [sleep, infinity]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: two
+  namespace: file2pod-demo
+  annotations:
+    kubectl.kubernetes.io/default-container: app
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: [sleep, infinity]
+    - name: sidecar
+      image: busybox:1.36
+      command: [sh, -c, 'echo from the sidecar > /tmp/sidecar.txt && sleep infinity']
+---
+# Nothing but the pause binary, as a non-root user: no shell, no tar. It may write to /data.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bare
+  namespace: file2pod-demo
+spec:
+  securityContext:
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+  containers:
+    - name: app
+      image: registry.k8s.io/pause:3.10
+      volumeMounts: [{ name: data, mountPath: /data }]
+  volumes:
+    - name: data
+      emptyDir: {}
+---
+# The same, with its user only in the image (pause runs as 65535): file2pod finds it out.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bare-image-user
+  namespace: file2pod-demo
+spec:
+  containers:
+    - name: app
+      image: registry.k8s.io/pause:3.10
