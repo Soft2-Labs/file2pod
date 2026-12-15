@@ -9,28 +9,31 @@ one side, the pod's on the other, like Midnight Commander: browse both, then cop
 delete, view or edit. Open another pod in a panel to copy straight from pod to pod. Containers without
 a shell or tar (distroless, scratch) get a helper container that reaches their files.
 
+![file2pod copying local files to a pod, then a folder from that pod to another](docs/file2pod-demo.gif)
+
 file2pod is part of [k2ools](https://soft2.ai/k2ools), the Soft2Labs Kubernetes tools, with
 [unklog](https://github.com/Soft2-Labs/unklog) and [kdiag](https://github.com/Soft2-Labs/kdiag).
 
 ```
- file2pod  ctx staging   tab other panel · enter open · space select · F5 copy · F9 open a pod …
-╭─ local ~/demo ─────────────────────────────────╮╭─ pod file2pod-demo/shell · app /data ──────────╮
-│  Name                        Size     Modified ││  Name                        Size     Modified │
-│ /..                            UP              ││ /..                            UP              │
-│ /config                       DIR Dec 15 11:10 ││ /logs                         DIR Dec 15 10:53 │
-│  dump.tar.gz                 2.4M Dec 15 11:10 ││  hello.txt                      6 Dec 15 11:06 │
-│  notes.md                       3 Dec 15 11:10 ││                                                │
-├────────────────────────────────────────────────┤├────────────────────────────────────────────────┤
-│ 2 selected · 2.4M in files                     ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Copy 2 items                                                                                     │
-│ from local ~/demo                                                                                │
-│ to   pod file2pod-demo/shell · app:/data                                                         │
-│ enter copy   esc cancel                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
- 
-1Help      3View      4Edit      5Copy      6Move      7Mkdir     8Delete    9Open      10Quit
+ file2pod  ctx unklog-test   tab switch · space select · F5 copy · F9 open a pod · F1 help
+╭─ local ~/demo ────────────────────────────╮╭─ pod file2pod-demo/shell · app /data ─────╮
+│  Name                   Size     Modified ││  Name                   Size     Modified │
+│ /..                       UP              ││ /..                       UP              │
+│ /config                  DIR Dec 15 13:06 ││ /logs                    DIR Dec 15 13:05 │
+│  dump.tar.gz            2.4M Dec 15 13:06 ││  hello.txt                 6 Dec 15 13:05 │
+│  notes.md                 26 Dec 15 13:06 ││                                           │
+│                                           ││                                           │
+├───────────────────────────────────────────┤├───────────────────────────────────────────┤
+│ 2 selected · 2.4M in files                ││                                           │
+╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────╮
+│ Copy 2 items                                                                           │
+│ from local ~/demo                                                                      │
+│ to   pod file2pod-demo/shell · app:/data                                               │
+│ enter copy   esc cancel                                                                │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+
+1Help     3View     4Edit     5Copy     6Move     7Mkdir    8Delete   9Open     10Quit
 ```
 
 ## Install
