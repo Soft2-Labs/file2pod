@@ -341,7 +341,7 @@ export function Commander({ context, places, choices, onFs }: Props) {
       <Text wrap="truncate">
         <Text bold inverse color="cyanBright"> file2pod </Text>
         <Text> ctx {context}</Text>
-        <Text dimColor>{'   '}tab other panel · enter open · space select · F5 copy · F9 open a pod or local files · F1 help</Text>
+        <Text dimColor>{'   '}tab switch · space select · F5 copy · F9 open a pod · F1 help</Text>
       </Text>
       {dialog?.kind === 'help' ? (
         <Help height={rows - 2} onClose={() => setDialog(undefined)} />
