@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Soft2-Labs/file2pod/compare/v0.1.2...v0.1.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* **site:** add a link-preview image ([d67422a](https://github.com/Soft2-Labs/file2pod/commit/d67422a9c45741653fa0ea4b14ecef11d6225ac6))
+
 ## [0.1.2](https://github.com/Soft2-Labs/file2pod/compare/v0.1.1...v0.1.2) (2026-12-15)
 
 
