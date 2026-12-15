@@ -1,6 +1,7 @@
 import { lstat, mkdir, readdir, rename, rm, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
-import { type Readable, Writable } from 'node:stream';
+import { Readable } from 'node:stream';
+import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import { create, extract } from 'tar';
 import type { Entry, Fs } from './fs.ts';
 
@@ -49,17 +50,11 @@ export class LocalFs implements Fs {
 
   pack(dir: string, names: string[]): Readable {
     // portable: no local user and group names or other host details in the archive.
-    return create({ cwd: dir, portable: true }, names) as unknown as Readable;
+    return Readable.fromWeb(create({ cwd: dir, portable: true }, names) as WebReadableStream<Uint8Array>);
   }
 
-  unpack(dir: string, tar: Readable): Promise<void> {
-    return new Promise((done, fail) => {
-      const unpack = extract({ cwd: dir, preserveOwner: false }) as unknown as Writable;
-      unpack.on('error', fail);
-      tar.on('error', fail);
-      unpack.on('close', done);
-      tar.pipe(unpack);
-    });
+  async unpack(dir: string, tar: Readable): Promise<void> {
+    await extract({ cwd: dir, input: tar, preserveOwner: false });
   }
 
   async mkdir(path: string): Promise<void> {

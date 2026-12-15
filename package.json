@@ -48,7 +48,7 @@
     "ink": "^8.0.0",
     "k2ools-commons": "^0.1.0",
     "react": "^19.3.1",
-    "tar": "^7.5.24"
+    "tar": "^8.1.8"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
