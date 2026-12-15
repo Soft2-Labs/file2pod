@@ -1,6 +1,6 @@
 {
   "name": "@soft2labs/file2pod",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Copy files between your terminal and Kubernetes pods, or from pod to pod, in two panels like Midnight Commander: browse, copy, move, view and edit, even in images without tar or a shell.",
   "keywords": [
     "kubernetes",

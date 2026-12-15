@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Soft2-Labs/file2pod/compare/v0.1.0...v0.1.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* a shorter header hint, no longer cut off ([661a02c](https://github.com/Soft2-Labs/file2pod/commit/661a02c7b1237de53e62d75e05494bd16fe5008e))
+
 ## 0.1.0 (2026-12-15)
 
 
