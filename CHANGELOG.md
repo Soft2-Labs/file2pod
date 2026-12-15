@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/Soft2-Labs/file2pod/compare/v0.1.1...v0.1.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* build and sign the macOS executables on Linux ([0f2756e](https://github.com/Soft2-Labs/file2pod/commit/0f2756e23098aadbcbd576463dcdeae74ead77e8))
+
 ## [0.1.1](https://github.com/Soft2-Labs/file2pod/compare/v0.1.0...v0.1.1) (2026-12-15)
 
 
